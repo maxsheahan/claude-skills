@@ -1,7 +1,7 @@
 {
   "name": "youtube-toolkit",
-  "description": "Every YouTube skill in one plugin: prep the machine before a screen-recorded shoot, preview the episode in your own cloned voice before filming, recut raw footage into a gated retention-first edit (with a composite mode for separate screen and camera takes), put the presenter over the screen as a bubble or cutout, build on-screen overlays and animated brand cards, brief a human editor beat by beat, and read YouTube Studio afterward to explain why a video got the exposure it did.",
-  "version": "0.3.0",
+  "description": "Every YouTube skill in one plugin: prep the machine before a screen-recorded shoot, preview the episode in your own cloned voice before filming, cut filler words and dead air, recut raw footage into a gated retention-first edit (with a composite mode for separate screen and camera takes), put the presenter over the screen as a bubble or cutout, build on-screen overlays and animated brand cards, brief a human editor beat by beat, and read YouTube Studio afterward to explain why a video got the exposure it did.",
+  "version": "0.4.0",
   "author": {
     "name": "Max Sheahan",
     "url": "https://maxsheahan.com"

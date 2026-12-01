@@ -222,8 +222,8 @@
     {
       "name": "youtube-toolkit",
       "source": "./plugins/youtube-toolkit",
-      "description": "Every YouTube skill in one plugin: shoot prep, a voiced preview before filming, a gated recut pipeline with a composite mode, a camera cutout, animated overlays and brand cards, an editor's brief, and a plain-language read of YouTube Studio afterward.",
-      "version": "0.3.0",
+      "description": "Every YouTube skill in one plugin: shoot prep, a voiced preview before filming, filler-word and dead-air cuts, a gated recut pipeline with a composite mode, a camera cutout, animated overlays and brand cards, an editor's brief, and a plain-language read of YouTube Studio afterward.",
+      "version": "0.4.0",
       "author": {
         "name": "Max Sheahan",
         "url": "https://maxsheahan.com"
@@ -237,7 +237,9 @@
         "captions",
         "editor",
         "analytics",
-        "tutorial"
+        "tutorial",
+        "filler-words",
+        "dead-air"
       ]
     },
     {
