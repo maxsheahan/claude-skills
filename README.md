@@ -26,7 +26,6 @@ Then run a skill. Plugin skills are namespaced by their plugin, so `draft-critic
 | `voice-gate` | `voice-gate`, `voice-gate-reviser`, `voice-gate-builder`, `voice-gate-interview` | Checking a finished draft against a voice profile (lives in its own repo) |
 | `second-brain` | 15 skills, from `session-wrap` to `vault-doctor`, plus session hooks | A session manager for a markdown vault |
 | `youtube-toolkit` | `tutorial-shoot-prep`, `preview-animatic`, `youtube-recut`, `camera-cutout`, `video-overlays`, `brand-card-animation`, `editor-brief`, `youtube-channel-read` | Every YouTube skill: shoot prep, a voiced preview before filming, a gated recut with its camera, overlay and card parts, the editor's brief, and reading Studio afterward |
-| `news-scoring` | `litmus-editorial-analyzer`, `ph-balance-scorer` | Scoring how a news article is written, not what it covers |
 
 ### writing-toolkit
 
@@ -75,10 +74,6 @@ A session manager for a markdown vault that opens in Obsidian. It keeps what a C
 All the YouTube skills, in one plugin, in the order you would use them on one video. `tutorial-shoot-prep` checks and fixes the machine before a screen-recorded shoot and leaves planted mistakes alone. `preview-animatic` renders a rough MP4 of the episode narrated in your own cloned voice, so you can see it before you film it. `youtube-recut` rebuilds a retention-first edit from raw screen-and-webcam footage, with captions, cards, zooms and privacy masks, and preflight and QA gates before a render is handed over; it needs `ffmpeg` and a local speech model, and a composite mode cuts an episode from separate screen and camera takes, and its known limit is stated in its README: the text gate has passed a render with one spoken word removed. Three smaller skills work with it: `camera-cutout` puts the presenter over the screen as a bubble or a background-free cutout, `video-overlays` builds on-screen graphics in your brand's fonts, and `brand-card-animation` times a brand card's motion to its own audio. `editor-brief` turns the plan into a beat table of talking points, source files and edit cues for whoever cuts the footage. `youtube-channel-read` reads YouTube Studio without changing anything and explains, with the n behind every number, why a video got the exposure it did.
 
 This plugin replaces the earlier `youtube-recut` and `youtube-production` plugins.
-
-### news-scoring
-
-Two scales for how a news article is written. `litmus-editorial-analyzer` scores from Informing to Manipulating on a checklist; `ph-balance-scorer` is the earlier Practical-to-Hysterical tone scale. The scoring has improved and is imperfect. Every example headline is invented.
 
 ## Notes
 

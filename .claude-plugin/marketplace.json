@@ -239,26 +239,9 @@
         "analytics",
         "tutorial"
       ]
-    },
-    {
-      "name": "news-scoring",
-      "source": "./plugins/news-scoring",
-      "description": "Score how a news article is written, not what it covers: a checklist scale from Informing to Manipulating, and an earlier tone scale from Practical to Hysterical.",
-      "version": "0.1.0",
-      "author": {
-        "name": "Max Sheahan",
-        "url": "https://maxsheahan.com"
-      },
-      "license": "MIT",
-      "category": "writing",
-      "keywords": [
-        "news",
-        "media",
-        "scoring"
-      ]
     }
   ],
   "metadata": {
-    "description": "Claude Code skills Max Sheahan built for his own work and cleaned up to share: writing and voice tools, designed documents, a security suite for launching sites, a session manager for a markdown vault, a YouTube recut pipeline, and news scoring."
+    "description": "Claude Code skills Max Sheahan built for his own work and cleaned up to share: writing and voice tools, designed documents, a security suite for launching sites, a session manager for a markdown vault, and a YouTube toolkit."
   }
 }
