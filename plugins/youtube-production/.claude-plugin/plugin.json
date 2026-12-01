@@ -1,0 +1,7 @@
+{
+  "name": "youtube-production",
+  "description": "The work around a YouTube video that is not the edit itself: prep the machine before a screen-recorded shoot, preview the episode in your own cloned voice before filming, brief your editor beat by beat, and read the channel's Studio numbers afterward to explain why a video got the exposure it did.",
+  "version": "0.1.0",
+  "author": { "name": "Max Sheahan", "url": "https://maxsheahan.com" },
+  "license": "MIT"
+}
