@@ -1,7 +1,0 @@
-{
-  "name": "youtube-recut",
-  "version": "0.8.1",
-  "description": "YouTube production for screen-recorded tutorials: a gated recut pipeline (retention-first edit from raw footage, matching a reference edit's filler and pause cuts, branded cards, karaoke captions, denoise, zooms, privacy masks, preflight and QA gates), a two-source composite mode for separate screen and camera takes, and its parts: camera cutout, animated overlays, animated brand cards.",
-  "author": { "name": "Max Sheahan", "url": "https://maxsheahan.com" },
-  "license": "MIT"
-}

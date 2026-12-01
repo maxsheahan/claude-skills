@@ -220,10 +220,10 @@
       ]
     },
     {
-      "name": "youtube-recut",
-      "source": "./plugins/youtube-recut",
-      "description": "YouTube production for screen-recorded tutorials: a gated recut pipeline (retention-first edit from raw footage matching a reference edit's filler and pause cuts, cards, a music bed, burned karaoke captions, denoise, zooms, privacy masks, preflight and QA gates), a composite mode for separate screen and camera takes, and three parts it uses: a camera bubble or background-free cutout, animated on-screen overlays, and brand cards timed to their audio.",
-      "version": "0.8.1",
+      "name": "youtube-toolkit",
+      "source": "./plugins/youtube-toolkit",
+      "description": "Every YouTube skill in one plugin: shoot prep, a voiced preview before filming, a gated recut pipeline with a composite mode, a camera cutout, animated overlays and brand cards, an editor's brief, and a plain-language read of YouTube Studio afterward.",
+      "version": "0.3.0",
       "author": {
         "name": "Max Sheahan",
         "url": "https://maxsheahan.com"
@@ -234,23 +234,7 @@
         "youtube",
         "video",
         "ffmpeg",
-        "captions"
-      ]
-    },
-    {
-      "name": "youtube-production",
-      "source": "./plugins/youtube-production",
-      "description": "Prep a screen-recorded shoot, preview the episode in your cloned voice before filming, brief your editor beat by beat, and read YouTube Studio afterward to explain why a video got the exposure it did.",
-      "version": "0.1.0",
-      "author": {
-        "name": "Max Sheahan",
-        "url": "https://maxsheahan.com"
-      },
-      "license": "MIT",
-      "category": "video",
-      "keywords": [
-        "youtube",
-        "video",
+        "captions",
         "editor",
         "analytics",
         "tutorial"

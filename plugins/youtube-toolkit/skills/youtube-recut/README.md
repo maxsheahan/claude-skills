@@ -2,7 +2,7 @@
 
 Four skills for screen-recorded YouTube tutorials. The main one is a gated pipeline for recutting a long recorded talk (screen plus webcam) into a tighter YouTube edit, working from the raw footage. It matches the filler and pause cuts of a reference edit, adds intro and outro cards, a music bed, burned karaoke captions, denoise, punch-in zooms and privacy masks, and refuses to hand over a render until its checks pass.
 
-Every stage writes a file into your project folder and every gate is a script. `skills/youtube-recut/SKILL.md` has the stage table; `references/failure-catalog.md` lists each defect the pipeline has shipped or nearly shipped and the detector that now catches it.
+Every stage writes a file into your project folder and every gate is a script. `SKILL.md` has the stage table; `references/failure-catalog.md` lists each defect the pipeline has shipped or nearly shipped and the detector that now catches it.
 
 ## The skills
 

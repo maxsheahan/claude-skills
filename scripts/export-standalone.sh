@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Export three standalone plugins from their private sources into plugins/,
+# Export standalone skills from their private sources into plugins/,
 # then apply the public scrub:
-#   plugins/youtube-recut   the youtube-recut plugin
+#   plugins/youtube-toolkit/skills/{youtube-recut,camera-cutout,video-overlays,brand-card-animation}
+#                           the recut skill and its three parts (the recut plugin's README goes
+#                           inside the youtube-recut skill folder; the toolkit's other skills,
+#                           plugin.json and README are hand-owned and untouched)
 #   plugins/news-scoring    litmus-editorial-analyzer and ph-balance-scorer
 # Edit the sources, never these copies; re-run this to refresh them.
 #
@@ -13,7 +16,7 @@
 # The scrub (scripts/standalone-public/scrub.py, patches.json) fails loudly,
 # writing nothing, if any source file changed under it.
 #
-#   export-standalone.sh              export, scrub, replace the three plugin folders
+#   export-standalone.sh              export, scrub, replace news-scoring and the recut skill folder
 #   export-standalone.sh --raw <dir>  write the unscrubbed copy to <dir> and stop
 #                                     (the input for `scrub.py make`; keep it out of the repo)
 set -euo pipefail
@@ -24,7 +27,7 @@ ph_installed="${PH_SCORER_INSTALLED:-$HOME/.claude/skills/ph-balance-scorer}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 
 [ -f "$recut/.claude-plugin/plugin.json" ] || { echo "no plugin at $recut" >&2; exit 1; }
-plugins=(youtube-recut news-scoring)
+plugins=(news-scoring)
 for d in "$litmus" "$ph"; do
   [ -f "$d/SKILL.md" ] || { echo "no skill at $d" >&2; exit 1; }
 done
@@ -66,5 +69,17 @@ for p in "${plugins[@]}"; do
   mkdir -p "$root/plugins/$p"
   (cd "$tmp/out/$p" && tar cf - .) | tar xf - -C "$root/plugins/$p"
 done
-ver() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$root/plugins/$1/.claude-plugin/plugin.json"; }
-for p in "${plugins[@]}"; do echo "exported $p $(ver "$p") to $root/plugins/$p"; done
+ver() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$1"; }
+for p in "${plugins[@]}"; do echo "exported $p $(ver "$root/plugins/$p/.claude-plugin/plugin.json") to $root/plugins/$p"; done
+
+# youtube-recut and its three parts live as skills inside youtube-toolkit: replace only those skill folders.
+for s in youtube-recut camera-cutout video-overlays brand-card-animation; do
+  dst="$root/plugins/youtube-toolkit/skills/$s"
+  rm -rf "${dst:?}"
+  mkdir -p "$dst"
+  (cd "$tmp/out/youtube-recut/skills/$s" && tar cf - .) | tar xf - -C "$dst"
+done
+recut_dst="$root/plugins/youtube-toolkit/skills/youtube-recut"
+sed 's#`skills/youtube-recut/SKILL.md` has the stage table#`SKILL.md` has the stage table#' \
+  "$tmp/out/youtube-recut/README.md" > "$recut_dst/README.md"
+echo "exported youtube-recut $(ver "$tmp/out/youtube-recut/.claude-plugin/plugin.json") with camera-cutout, video-overlays, brand-card-animation into plugins/youtube-toolkit (bump its version by hand)"
