@@ -238,6 +238,25 @@
       ]
     },
     {
+      "name": "youtube-production",
+      "source": "./plugins/youtube-production",
+      "description": "Prep a screen-recorded shoot, preview the episode in your cloned voice before filming, brief your editor beat by beat, and read YouTube Studio afterward to explain why a video got the exposure it did.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Max Sheahan",
+        "url": "https://maxsheahan.com"
+      },
+      "license": "MIT",
+      "category": "video",
+      "keywords": [
+        "youtube",
+        "video",
+        "editor",
+        "analytics",
+        "tutorial"
+      ]
+    },
+    {
       "name": "news-scoring",
       "source": "./plugins/news-scoring",
       "description": "Score how a news article is written, not what it covers: a checklist scale from Informing to Manipulating, and an earlier tone scale from Practical to Hysterical.",
