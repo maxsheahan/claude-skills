@@ -222,8 +222,8 @@
     {
       "name": "youtube-toolkit",
       "source": "./plugins/youtube-toolkit",
-      "description": "Every YouTube skill in one plugin: shoot prep, a voiced preview before filming, a gated recut pipeline, an editor's brief, and a plain-language read of YouTube Studio afterward.",
-      "version": "0.2.0",
+      "description": "Every YouTube skill in one plugin: shoot prep, a voiced preview before filming, a gated recut pipeline with a composite mode, a camera cutout, animated overlays and brand cards, an editor's brief, and a plain-language read of YouTube Studio afterward.",
+      "version": "0.3.0",
       "author": {
         "name": "Max Sheahan",
         "url": "https://maxsheahan.com"
@@ -259,6 +259,6 @@
     }
   ],
   "metadata": {
-    "description": "Claude Code skills Max Sheahan built for his own work and cleaned up to share: writing and voice tools, designed documents, a security suite for launching sites, a session manager for a markdown vault, a map workflow, a YouTube recut pipeline, and news scoring."
+    "description": "Claude Code skills Max Sheahan built for his own work and cleaned up to share: writing and voice tools, designed documents, a security suite for launching sites, a session manager for a markdown vault, a YouTube recut pipeline, and news scoring."
   }
 }

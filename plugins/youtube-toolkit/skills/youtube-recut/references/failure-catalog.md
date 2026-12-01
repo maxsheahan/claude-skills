@@ -28,6 +28,7 @@ detector that now catches it. When the user reports something, match it here bef
 | The reference transcript's own typos on screen | Captions take the reference transcript's spelling, typos included | `plan/caption-fixes.json` whole-word fixes | caption_qa respellings list (read it every render) |
 | "77.5% .5 % C." | ASR split one written token into fragments; pairing fixed only the first | Fragment merge in unequal blocks | caption_qa |
 | Caption for a word the audio does not have ("I've") | Reference cut a false start its transcript kept | `corrections` entry with `"correct": ""` deletes it | caption_qa "captioned but not heard" |
+| A percentage captioned as fragments ("77.5% .5 % C.") | ASR split one written token into fragments; pairing fixed only the first | Fragment merge in unequal blocks | caption_qa |
 | A short sentence captioned as an ASR garble | ASR garble with no word-level pairs; every respelling rule skipped it | Small local mismatch (<= 6 words): the hand-corrected reference replaces the ASR words over the same span | caption_qa |
 | A sentence said three times in a row looked uncaptioned | caption_qa merged identical consecutive lines | Lines split on the karaoke reset (highlight on first word) | caption_qa self-check |
 | Text gate demanded words that were cut on purpose | Expected text ignored approved skips | Skips are removed from the expected text | text_diff_qa |
@@ -62,3 +63,22 @@ detector that now catches it. When the user reports something, match it here bef
 | QA detector gave clean results on a known-bad file | Prove every detector fails on a known-bad render first (one detector did not; it was removed) |
 | Text diff hid a leak | Its expected text came from the pipeline's own mapping; expected text now comes from the reference transcript's anchors |
 | Full render with 5 beats ending a word early | preflight word check (would have blocked it) |
+
+## Two-source composite (screen + camera)
+
+Found building the first composite edit from Screen Studio screen and camera takes. Code: `scripts/composite/`.
+
+| Symptom | Measured cause | Fix | Detector |
+|---|---|---|---|
+| Camera matte short; cutout drifted against the voice | Raw-video pipe into the matte tool ran at ffmpeg's 25 fps default: 1 frame in 6 dropped from a 30 fps source | `-fps_mode passthrough` on the pipe | Frame-count guard on every matte and clip intermediate (exit on a mismatch over 2 / 1 frames) |
+| Last frame of every clip missing, so joins stuttered | The VideoToolbox ProRes encoder and the `.mov` edit list each lost the final frame | `prores_ks` (profile 1, LT) into `.mkv` | Same frame-count guard; `render.py` also checks the joined total |
+| One clip inserted, every later clip re-rendered (hours) | Clip cache keyed by list index, so every index after the insert changed | Cache key = hash of the clip spec, its pieces, camera crop, zoom box and the picture config | Re-run after an insert: only the new clip renders |
+| Music and SFX landed on the wrong input or crashed the mix | Input index computed from the token count; an input with `-stream_loop -1` carries 4 tokens, not 2 | Count `-i` occurrences (`ins.count('-i')`) | Mix log lists each input once; QA loudness |
+| One SFX blasted while another vanished | Leveled by integrated loudness, which is meaningless for a 0.4 s pop | Level short effects by PEAK (`astats` peak; gain = target peak minus measured) | Listen at each effect; QA true peak |
+| QA text diff showed every caption many times | Karaoke ASS writes one event per spoken word, so a card repeats once per word | Strip tags; a card starts where the highlight sits on its first word (`cutlib.ass_cards`) | Calibrated on a real edit: 503 cards built; plain neighbor de-dup gave 500 (it also merged 3 real repeats); a known-bad "said twice" file gives 2 |
+| Gap compression ate word starts; edges landed in breaths | Whisper medium word END times stretch across the silence after the word ('to' timed 11.74-12.50; the audio is silent by 11.95) | Gaps come from Silero VAD (`vad.py`), never word times; every cut edge checked against the audio energy | `env.py <proj> --edl` FLAGs edges in speech; preflight's split-word flag names the word to check |
+| "Done" reported for jobs still running | Monitors watched the wrong PIDs | Watch the real PID, then verify the output file (length, frame count) | House rule 11 |
+| Camera bubble missing for the first frames of some clips | A seeked input keeps its original timestamps, so the overlay waited for the camera stream | `setpts` normalization on both inputs (`PTS-STARTPTS` on screen, `N/(FPS*TB)` on camera and matte) | A frame grab at each clip start in the test render |
+| A fix looked right on stills and broke in motion | Stills cannot show zoom easing, timing or dropped frames | Test-render the hardest clips and measure them | House rule 10; stage C8 |
+| Presenter pointed the wrong way at the screen | Screen Studio's raw camera is un-mirrored while its preview is mirrored | `camera.mirror: true` (hflip on bubble, cutout and camera layout); false for a take recorded mirrored | Frame grab of a pointing moment |
+| Captions ignored the style (font, colors) | The ASS format spells its color fields with a British "ou" and libass needs those exact names; a spelling hook can block the literal | Build the field names at runtime (`CL` in `cutlib.py`); American spelling everywhere else | Frame grab of a caption; `review/captions-preview.ass` opens in a player |
