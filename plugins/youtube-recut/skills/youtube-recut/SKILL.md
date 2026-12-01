@@ -1,6 +1,6 @@
 ---
 name: youtube-recut
-description: Recut long recorded videos (screen + webcam talks) into tighter, retention-first YouTube edits from the RAW footage, matching a reference edit's filler/pause cuts (e.g. Descript), with branded intro/outro cards, music bed, burned karaoke captions, denoise, punch-in zooms, privacy masks, and a hard QA gate before anything reaches the user. Use when the user asks to recut, re-edit, repurpose, shorten, or re-brand an existing video for YouTube, or says "run the recut workflow" / "next video". Not for Shorts, thumbnails, or titles.
+description: Recut long recorded videos (screen + webcam talks) into tighter, retention-first YouTube edits from the RAW footage, matching a reference edit's filler/pause cuts (e.g. Descript), with branded intro/outro cards, music bed, burned karaoke captions, denoise, punch-in zooms, privacy masks, and a hard QA gate before anything reaches the user. Also builds a two-source composite edit (Screen Studio screen + camera takes cut from an EDL, camera bubble or cutout, eased zooms, cards, overlays, karaoke captions). Use when the user asks to recut, re-edit, repurpose, shorten, or re-brand an existing video for YouTube, to cut an episode from screen and camera takes, or says "run the recut workflow" / "next video". Not for Shorts, thumbnails, or titles.
 ---
 
 # youtube-recut
@@ -29,6 +29,12 @@ folder. Run every script with the plugin env: `PY=~/.cache/youtube-recut/venv/bi
 8. **Cut for quality, never for a number.** A cut must fix a flaw (tangent, repetition, fumbling, dead air, a readout).
    The length target is a guide: an over-edited, shorter piece is worse than a better-revised, longer video.
 9. Log each correction in `review/revisions-log.md` (note, measured cause, fix, status).
+10. **A fix verified on stills is not verified.** A still checks layout; motion defects (zoom easing, a missing
+    camera at clip starts, dropped frames) only show in moving video. Test-render the hardest clips and measure them
+    (frame count, a frame grab at each clip start) before calling a motion fix done.
+11. **A job is done when its output file is checked, not when a monitor says so.** Watch the real PID (`ps -p`), then
+    verify the file exists with the expected duration and frame count. A monitor on the wrong PID reported jobs done
+    that were still running.
 
 ## Stages and gates
 
@@ -73,6 +79,33 @@ third blind retry: build visibility first (a check that shows what is going on).
 `anchors_verified: "<why>"` (a human compared heard_from/heard_to with the plan). Cards are `{"id": "intro", "card": "intro"}`.
 Write anchors as the speaker SAYS them; the matcher normalizes gonna/going to and numbers.
 
+## Two-source composite mode (screen + camera)
+
+Use it when the raw material is separate screen and camera files per take (Screen Studio exports) and the cut is
+written by hand as an EDL, with no reference edit to match. Use `render_track.py` (the stages above) when there is
+ONE recorded video plus a reference edit (Descript) whose filler and pause cuts should be recovered. Scripts:
+`scripts/composite/`; start from `assets/composite.project.template.json`; fields: `references/project-json.md`, Composite mode. Every script takes the project
+folder first.
+
+| # | Stage | Command | Gate |
+|---|---|---|---|
+| C1 | Transcribe every take | `$PY scripts/composite/transcribe.py <proj>` (medium.en, VAD filter) | one words file per source |
+| C2 | Speech segments | `$PY scripts/composite/vad.py <proj>` (Silero) | one vad file per source; gaps come from here, never word end-times |
+| C3 | EDL | write `edl.json` (clips in source seconds; read words with `words.py <proj> <src> t0 t1`) | **The user approves the beat plan** |
+| C4 | Cut edges | `$PY scripts/composite/env.py <proj> --edl` | every FLAG checked by ear or moved to a quiet frame |
+| C5 | Captions | `captions_draft.py <proj>`, then correct by hand into `captions.json` | text as spoken, names spelled right |
+| C6 | **Preflight** | `$PY scripts/composite/preflight.py <proj>` | `PREFLIGHT PASS`; read every FLAG and `review/captions-preview.ass` |
+| C7 | Stills | `preflight.py <proj> --stills` | layout looks right on every clip (layout only, rule 10) |
+| C8 | Test render (ask first) | `$PY scripts/composite/render.py <proj> <ver> --only <hardest clips>` | measured: frames, clip starts, zoom motion |
+| C9 | Full render (ask first) | `render.py <proj> <ver>` in the background; watch the real PID | the export exists at the planned length |
+| C10 | **QA gate** | `$PY scripts/composite/qa.py <proj> <render.mp4> renders/<tag>` | `QA PASS`, then read the text diff and contact sheet |
+
+The hardest clips for C8 are the ones with an eased zoom, a layout change, a key-display patch, a camera cutout, and
+the first clip after a card. Sibling skills own the parts this renderer consumes:
+- `camera-cutout`: the person matte tool (`camera.cutout.matte_tool`) and the cutout look.
+- `video-overlays`: the overlay module (`overlays_module`): chips, keycaps, checklists, SFX timing, element cards.
+- `brand-card-animation`: animated opening and closing cards as frame sequences (`cards.<name>.frames`).
+
 ## Where things go wrong (read before debugging): `references/failure-catalog.md`
 
 Every defect this pipeline has shipped or nearly shipped, with its detector. When the user reports a problem, find its
@@ -83,4 +116,5 @@ class there first; most "new" problems are old ones.
 - `references/project-json.md`: every `project.json` field.
 - `references/failure-catalog.md`: defects, causes, detectors, fixes.
 - `assets/presets/*.json`: brand presets (cards, music timing, caption style).
+- `scripts/composite/`: two-source composite mode (cutlib, transcribe, vad, words, env, captions_draft, preflight, render, qa).
 - `assets/cards/record-anim.html`, `assets/fonts/`: card template and caption font (SIL Open Font License, `OFL.txt`).

@@ -1,0 +1,35 @@
+{
+  "source": "Placeholder values. Replace each token with the value read off your brand's own source (site CSS, theme tokens, a brand build script) and say where it came from here.",
+  "fonts_css": "example-fonts.css",
+  "display_font": "Manrope",
+  "ui_font": "Manrope",
+  "tokens": {
+    "ground": "#0b0b0c",
+    "accent": "#3b82f6",
+    "accent_hi": "#60a5fa",
+    "accent_deep": "#1d4ed8",
+    "ink": "#fafafa",
+    "ink_dim": "#a1a1aa",
+    "line": "#27272a",
+    "panel": "rgba(11,11,12,.88)",
+    "ink_soft": "#d4d4d8",
+    "key_top": "#232327",
+    "key_bottom": "#121214",
+    "key_border": "#3f3f46"
+  },
+  "_unsourced": [
+    "ground",
+    "accent",
+    "accent_hi",
+    "accent_deep",
+    "ink",
+    "ink_dim",
+    "line",
+    "panel",
+    "ink_soft",
+    "key_top",
+    "key_bottom",
+    "key_border"
+  ],
+  "_note": "Every token here is a placeholder, so all are listed in _unsourced and the engine warns on each run until you trace them to your brand. panel is the ground token at 88 percent opacity."
+}

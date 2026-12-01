@@ -1,0 +1,18 @@
+{
+  "brand": "example-brand.json",
+  "out_dir": "work/overlays",
+  "fps": 30,
+  "design": [1920, 1080],
+  "canvas": [3840, 2160],
+  "elements": [
+    {"name": "chip-step-3", "kind": "chip", "args": {"step": 3, "total": 7, "keys": ["Ctrl R"], "text": "search history"},
+     "anchor": {"clip": "b3b", "t": 400.15}, "xy": [1128, 30], "sfx": "whoosh",
+     "job": {"type": "learning", "ties_to": "beat 3b starts; orientation and progress, matches the chapter"}},
+    {"name": "key-ctrl-r", "kind": "keycap", "args": {"keys": ["Ctrl R"], "label": "search your history"},
+     "anchor": {"clip": "b3b", "t": 422.6}, "xy": [1120, 300], "sfx": "pop",
+     "job": {"type": "learning", "ties_to": "first time Ctrl R is pressed on screen"}},
+    {"name": "count-mouse", "kind": "counter", "args": {"name": "Mouse counter", "n": 1},
+     "anchor": {"clip": "b3c", "t": 787.7}, "xy": [1280, 360], "sfx": "tick",
+     "job": {"type": "fun", "ties_to": "the user says 'one for the mouse counter' on camera"}}
+  ]
+}

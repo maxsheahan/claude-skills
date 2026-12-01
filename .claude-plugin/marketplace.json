@@ -222,8 +222,8 @@
     {
       "name": "youtube-recut",
       "source": "./plugins/youtube-recut",
-      "description": "Gated recut pipeline for YouTube: rebuild a retention-first edit from raw footage, matching a reference edit's filler and pause cuts, with intro and outro cards, a music bed, burned karaoke captions, denoise, zooms, privacy masks, and preflight and QA gates so no render is handed over unchecked.",
-      "version": "0.1.5",
+      "description": "YouTube production for screen-recorded tutorials: a gated recut pipeline (retention-first edit from raw footage matching a reference edit's filler and pause cuts, cards, a music bed, burned karaoke captions, denoise, zooms, privacy masks, preflight and QA gates), a composite mode for separate screen and camera takes, and three parts it uses: a camera bubble or background-free cutout, animated on-screen overlays, and brand cards timed to their audio.",
+      "version": "0.8.1",
       "author": {
         "name": "Max Sheahan",
         "url": "https://maxsheahan.com"
@@ -275,6 +275,6 @@
     }
   ],
   "metadata": {
-    "description": "Claude Code skills Max Sheahan built for his own work and cleaned up to share: writing and voice tools, designed documents, a security suite for launching sites, a session manager for a markdown vault, a map workflow, a YouTube recut pipeline, and news scoring."
+    "description": "Claude Code skills Max Sheahan built for his own work and cleaned up to share: writing and voice tools, designed documents, a security suite for launching sites, a session manager for a markdown vault, a YouTube recut pipeline, and news scoring."
   }
 }

@@ -25,7 +25,7 @@ Then run a skill. Plugin skills are namespaced by their plugin, so `draft-critic
 | `secure-ai` | `ai-attack-surface`, `ai-redteam` | How an app feeds and trusts a model, and prompt-injection probes against a local dev server |
 | `voice-gate` | `voice-gate`, `voice-gate-reviser`, `voice-gate-builder`, `voice-gate-interview` | Checking a finished draft against a voice profile (lives in its own repo) |
 | `second-brain` | 15 skills, from `session-wrap` to `vault-doctor`, plus session hooks | A session manager for a markdown vault |
-| `youtube-recut` | `youtube-recut` | Recutting raw footage into a tighter YouTube edit, with checks before any render is handed over |
+| `youtube-recut` | `youtube-recut`, `camera-cutout`, `video-overlays`, `brand-card-animation` | Recutting raw footage into a tighter YouTube edit, cutting an episode from screen and camera takes, and the camera, overlay and card parts, with checks before any render is handed over |
 | `youtube-production` | `tutorial-shoot-prep`, `preview-animatic`, `editor-brief`, `youtube-channel-read` | Everything around the edit: shoot prep, a voiced preview before filming, the editor's brief, and reading Studio afterward |
 | `news-scoring` | `litmus-editorial-analyzer`, `ph-balance-scorer` | Scoring how a news article is written, not what it covers |
 
@@ -73,7 +73,7 @@ A session manager for a markdown vault that opens in Obsidian. It keeps what a C
 
 ### youtube-recut
 
-Rebuilds a retention-first edit from raw screen-and-webcam footage, matching a reference edit's filler and pause cuts, then adds captions, cards, zooms, and privacy masks, with preflight and QA gates before a render is handed over. It needs `ffmpeg` and a local speech model; bring your own music and theme. Known limit, stated in its README: the text gate has passed a render with one spoken word removed.
+Rebuilds a retention-first edit from raw screen-and-webcam footage, matching a reference edit's filler and pause cuts, then adds captions, cards, zooms, and privacy masks, with preflight and QA gates before a render is handed over. It needs `ffmpeg` and a local speech model; bring your own music and theme. A composite mode cuts an episode from separate screen and camera takes. Three smaller skills ship with it: `camera-cutout` puts the presenter over the screen as a bubble or a background-free cutout, `video-overlays` builds on-screen graphics in your brand's fonts, and `brand-card-animation` times a brand card's motion to its own audio. Known limit, stated in its README: the text gate has passed a render with one spoken word removed.
 
 ### youtube-production
 

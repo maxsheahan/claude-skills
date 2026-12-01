@@ -8,7 +8,8 @@
 # Left behind: change-tracker.md, .backups/, .history/, STATE.md, tests/results/,
 # *.bak*, __pycache__, *.pyc, .DS_Store, logs, media (video, audio, subtitles),
 # the recut plugin's brand presets (a channel's identity; the public copy gets a
-# placeholder preset from the scrub), and every other skill in the source plugins.
+# placeholder preset from the scrub), the recut plugin's channel-specific skills
+# (intent-*, episode-preproduction), and every other skill in the source plugins.
 # The scrub (scripts/standalone-public/scrub.py, patches.json) fails loudly,
 # writing nothing, if any source file changed under it.
 #
@@ -45,7 +46,8 @@ copy() { # copy <src> <dst> [more tar excludes], leaving junk, state and media b
 }
 
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
-copy "$recut" "$tmp/out/youtube-recut" --exclude='./skills/youtube-recut/assets/presets'
+copy "$recut" "$tmp/out/youtube-recut" --exclude='./skills/youtube-recut/assets/presets' \
+  --exclude='./skills/intent-*' --exclude='./skills/episode-preproduction'
 copy "$litmus" "$tmp/out/news-scoring/skills/litmus-editorial-analyzer"
 copy "$ph" "$tmp/out/news-scoring/skills/ph-balance-scorer"
 

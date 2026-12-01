@@ -1,0 +1,82 @@
+{
+ "mode": "composite",
+ "project": "<episode name>",
+ "fps": 30,
+ "frame": [
+  3840,
+  2160
+ ],
+ "sources": {
+  "take01": {
+   "screen": "~/path/to/take01-screen.mp4",
+   "camera": "~/path/to/take01-camera.mp4"
+  }
+ },
+ "edl": "edl.json",
+ "captions": "captions.json",
+ "words_dir": "words",
+ "vad_dir": "work",
+ "exports": "exports",
+ "export_prefix": "cut",
+ "screen": {
+  "src_size": [
+   2704,
+   1756
+  ],
+  "menu_strip": 60,
+  "bg": "0x171823",
+  "keys_box": [
+   0,
+   1360,
+   440,
+   336
+  ]
+ },
+ "no_key_patch": [
+  "TEXTEDIT"
+ ],
+ "camera": {
+  "style": "bubble",
+  "mirror": true,
+  "bubble": 540,
+  "margin": 64,
+  "cutout": {
+   "src_w": 1620,
+   "w": 660,
+   "h": 880,
+   "right": 40,
+   "matte_tool": "~/path/to/segment (camera-cutout skill)"
+  }
+ },
+ "graphics": {
+  "sheet": "graphics/sheet-1920x1080.png"
+ },
+ "overlay_images": {},
+ "cards": {
+  "opening": {
+   "frames": "work/cards/opening",
+   "has_fade_in": true
+  },
+  "closing": {
+   "png": "brand/closing-card.png"
+  }
+ },
+ "music": {
+  "sting": "brand/logo-sting.wav"
+ },
+ "audio": {
+  "target_lufs": -14,
+  "true_peak": -1.5,
+  "denoise_atten_db": 12
+ },
+ "respell": [
+  [
+   "\\bcontrol[- ]?r\\b",
+   "Ctrl R"
+  ],
+  [
+   "\\bcloud code\\b",
+   "Claude Code"
+  ]
+ ]
+}
