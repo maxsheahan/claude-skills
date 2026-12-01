@@ -4,7 +4,7 @@ Skills I use in Claude Code and Claude Cowork, packaged as an installable market
 
 ## Install
 
-    /plugin marketplace add blueandyellow44/claude-skills
+    /plugin marketplace add maxsheahan/claude-skills
     /plugin install writing-toolkit@sheahan-skills
 
 Then run a skill. Plugin skills are namespaced by their plugin, so `draft-critic` becomes `/writing-toolkit:draft-critic`.
@@ -64,7 +64,7 @@ Each plugin carries its own tests: `bash plugins/<plugin>/tests/run_tests.sh`. T
 
 ### voice-gate
 
-Installs from [its own repo](https://github.com/blueandyellow44/voice-gate) through this marketplace. It scores a finished nonfiction draft against a supplied voice profile and gives one verdict. It diagnoses and never edits; a separate reviser applies approved findings, and two builder skills make the profile from a corpus or by interview.
+Installs from [its own repo](https://github.com/maxsheahan/voice-gate) through this marketplace. It scores a finished nonfiction draft against a supplied voice profile and gives one verdict. It diagnoses and never edits; a separate reviser applies approved findings, and two builder skills make the profile from a corpus or by interview.
 
 ### second-brain
 

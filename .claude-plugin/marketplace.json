@@ -45,7 +45,7 @@
       "name": "voice-gate",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/blueandyellow44/voice-gate.git",
+        "url": "https://github.com/maxsheahan/voice-gate.git",
         "path": "voice-gate"
       },
       "description": "Check whether a finished draft sounds like the person it is supposed to sound like: build a voice profile, score a draft against it, and get one verdict. The grader diagnoses and never edits.",
