@@ -1,0 +1,7 @@
+{
+  "name": "youtube-toolkit",
+  "description": "Every YouTube skill in one plugin: prep the machine before a screen-recorded shoot, preview the episode in your own cloned voice before filming, recut raw footage into a gated retention-first edit, brief a human editor beat by beat, and read YouTube Studio afterward to explain why a video got the exposure it did.",
+  "version": "0.2.0",
+  "author": { "name": "Max Sheahan", "url": "https://maxsheahan.com" },
+  "license": "MIT"
+}

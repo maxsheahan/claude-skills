@@ -25,8 +25,7 @@ Then run a skill. Plugin skills are namespaced by their plugin, so `draft-critic
 | `secure-ai` | `ai-attack-surface`, `ai-redteam` | How an app feeds and trusts a model, and prompt-injection probes against a local dev server |
 | `voice-gate` | `voice-gate`, `voice-gate-reviser`, `voice-gate-builder`, `voice-gate-interview` | Checking a finished draft against a voice profile (lives in its own repo) |
 | `second-brain` | 15 skills, from `session-wrap` to `vault-doctor`, plus session hooks | A session manager for a markdown vault |
-| `youtube-recut` | `youtube-recut` | Recutting raw footage into a tighter YouTube edit, with checks before any render is handed over |
-| `youtube-production` | `tutorial-shoot-prep`, `preview-animatic`, `editor-brief`, `youtube-channel-read` | Everything around the edit: shoot prep, a voiced preview before filming, the editor's brief, and reading Studio afterward |
+| `youtube-toolkit` | `tutorial-shoot-prep`, `preview-animatic`, `youtube-recut`, `editor-brief`, `youtube-channel-read` | Every YouTube skill: shoot prep, a voiced preview before filming, a gated recut, the editor's brief, and reading Studio afterward |
 | `news-scoring` | `litmus-editorial-analyzer`, `ph-balance-scorer` | Scoring how a news article is written, not what it covers |
 
 ### writing-toolkit
@@ -71,13 +70,11 @@ Installs from [its own repo](https://github.com/blueandyellow44/voice-gate) thro
 
 A session manager for a markdown vault that opens in Obsidian. It keeps what a Claude Code session did, decided, and left open in files you own: a daily log, a todo list, one hub note per project, a lessons file, and a short rules file. Set `SECOND_BRAIN_VAULT` to your vault, or run `vault-setup` to scaffold one. The skills expect the layout in the plugin README and do not adapt to a different one. Since 1.7.0 it ships hooks: at session start they deliver the rules, today's daily, open todos, the newest lessons and the working folder's project hub into context; after compaction or a resume they bring back the hub and the session ledger; on every prompt they name any file that changed under the session. The per-prompt lesson and skill retrieval the private version runs is not included; the plugin README says what that costs.
 
-### youtube-recut
+### youtube-toolkit
 
-Rebuilds a retention-first edit from raw screen-and-webcam footage, matching a reference edit's filler and pause cuts, then adds captions, cards, zooms, and privacy masks, with preflight and QA gates before a render is handed over. It needs `ffmpeg` and a local speech model; bring your own music and theme. Known limit, stated in its README: the text gate has passed a render with one spoken word removed.
+All the YouTube skills, in one plugin, in the order you would use them on one video. `tutorial-shoot-prep` checks and fixes the machine before a screen-recorded shoot and leaves planted mistakes alone. `preview-animatic` renders a rough MP4 of the episode narrated in your own cloned voice, so you can see it before you film it. `youtube-recut` rebuilds a retention-first edit from raw screen-and-webcam footage, with captions, cards, zooms and privacy masks, and preflight and QA gates before a render is handed over; it needs `ffmpeg` and a local speech model, and its known limit is stated in its README: the text gate has passed a render with one spoken word removed. `editor-brief` turns the plan into a beat table of talking points, source files and edit cues for whoever cuts the footage. `youtube-channel-read` reads YouTube Studio without changing anything and explains, with the n behind every number, why a video got the exposure it did.
 
-### youtube-production
-
-The work around the edit. `tutorial-shoot-prep` checks and fixes the machine before a screen-recorded shoot and leaves planted mistakes alone. `preview-animatic` renders a rough MP4 of the episode narrated in your own cloned voice, so you can see it before you film it. `editor-brief` turns the plan into a beat table of talking points, source files and edit cues for whoever cuts the footage. `youtube-channel-read` reads YouTube Studio without changing anything and explains, with the n behind every number, why a video got the exposure it did.
+This plugin replaces the earlier `youtube-recut` and `youtube-production` plugins.
 
 ### news-scoring
 
